@@ -19,6 +19,7 @@
 	phoenix = (import ./host_configs/phoenix_nap/default.nix inputAttrs);
       in {
       	buildserver0 = phoenix.buildserver0;
+        buildserver1 = phoenix.buildserver1;
       };
     };
 }

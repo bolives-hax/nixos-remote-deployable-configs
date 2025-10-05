@@ -66,11 +66,11 @@ in {
       ;;
   esac
 
-  # parse optional --target-host-user argument
+  # parse optional --target-host-username argument
   if [ "''${1-}" = "--target-host-username" ]; then
     shift
     if [ -z "''${1-}" ]; then
-  	echo -e "please specify --remote-host-username <username> ... for example: --remote-host-username root"
+  	echo -e "please specify --target-host-username <username> ... for example: --target-host-username root"
     	exit 1
     fi
     targethostuserusername="''${1-}"

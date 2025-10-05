@@ -12,7 +12,9 @@
   	    #mode = "active-backup";
   	    #mode = "802.3ad";
   	    #  TODO is there a better way?
-  	    mode = "broadcast";
+  	    mode = "802.3ad";
+            xmit_hash_policy = "layer3+4";
+            lacp_rate = "fast";
   	  };
   	};
   	networking.vlans = {
