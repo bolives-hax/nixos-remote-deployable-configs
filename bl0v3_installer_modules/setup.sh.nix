@@ -2,14 +2,18 @@
 {
   name,
   installerModules,
-  passHostKeyIden
+  passHostKeyIden,
+  hasKexec ? true,
 }: 
 let
 in ({config,lib,pkgs,options,nixosImages,...}: let
-  	kexecImage = nixosImages.packages.x86_64-linux.kexec-installer-nixos-unstable {
+  	kexecImage = nixosImages.packages.${pkgs.system}.kexec-installer-nixos-unstable {
   	  imports = [
   	  ] ++ installerModules;
   	};
+
+        kexecCmd = lib.optionalString hasKexec
+        ''cmd+=("--kexec" "${kexecImage}/nixos-kexec-installer-${pkgs.system}.tar.gz")'';
 in {
 	# TODO can we do readonly / default above ?!
 	config.system.build.oliveInstallerScript = with config.oliveInstaller; pkgs.writeShellScriptBin "setup" ''
@@ -53,7 +57,7 @@ in {
       cmd+=(${config.system.build.diskoScript})
       cmd+=(${config.system.build.toplevel})
 
-      cmd+=("--kexec" "${kexecImage}/nixos-kexec-installer-x86_64-linux.tar.gz")
+      ${kexecCmd}
 
       cmd+=("--extra-files" "$temp")
       shift

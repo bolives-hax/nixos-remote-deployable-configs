@@ -29,9 +29,8 @@
     };
 
     oliveHardwareConfigs.network = mkOption {
-      type = types.oneOf [
-        (types.submodule {
-          options.phoenixNap = {
+      type = types.attrTag {
+         phoenixNap = {
             wanV4Addresses = lib.mkOption {
               type =
                 lib.types.nonEmptyListOf
@@ -41,9 +40,17 @@
             bondInterfaces = mkOption {
               type = types.listOf types.string;
             };
-          };
-        })
-      ];
+         };
+         raspberryPi4Lan = {
+            lanV4Addresses = lib.mkOption {
+              type =
+                lib.types.nonEmptyListOf
+                  (options.networking.interfaces.type.getSubOptions { }).ipv4.addresses.type.nestedTypes.elemType;
+            };
+            # TODO V make this optional
+            defaultGatewayAddress = (options.networking.defaultGateway.type.getSubOptions { }).address;
+         };
+      };
     };
 
     system.build.oliveInstallerScript = lib.mkOption {
