@@ -51,11 +51,11 @@ let
       {
         # TODO actually do something with this information also
         oliveHardwareConfigs.network.raspberryPi4Lan = {
-          defaultGatewayAddress = gw;
-          wanV4Addresses = [
+          #defaultGatewayAddress = gw;
+          lanV4Addresses = [
             {
               inherit address;
-              prefixLength = 31;
+              prefixLength = 24;
             }
           ];
         };
@@ -68,6 +68,9 @@ let
       ./raspi4_home.nix
       { users.users.root.password = "root"; }
       { users.users.flandre.password = "root"; }
+      { boot.kernelParams = [ "ip=dhcp" ]; }
+
+
     ] (import ./../../system_configs/raspi_home/base.nix).raspi4DefaultConfig;
 
 

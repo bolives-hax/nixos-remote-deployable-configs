@@ -30,8 +30,17 @@
 
         # for raspi unless you have an arm buildhost (TODO ampere configs) first build an
         # installer image <TODO link> then flash and boot it and then uses
-        # nix run github:nix-community/nixos-anywhere -- --flake .#raspi4_home   --target-host root@192.168.2.185
+        # nix run github:nix-community/nixos-anywhere -- --flake .#raspi4_home  --extra-files /tmp/tmp.Rr6fYmcBX3 --target-host root@192.168.2.185 --disk-encryption-keys /tmp/secret.key  /tmp/tmp.UF9dzgDv2f
         # TODO the script exposed by my module is broken (due to cross compilation) so you will have to manually conduct it ... 
+        #
+        # TODO write into the readme how --disk-encryption-keys works along with disko but in essence 
+
+        #    settings = {
+        #      # I prefer it interactive
+        #      allowDiscards = true;
+        #      keyFile = "/tmp/secret.key";  <------------- holds the secret
+        #    };
+        # TODO include into guide  that "echo -n <pw> | pass -insert -m <pw_slot_name>" is needed so we don't have a \n
         raspi4_home = raspberry_pi.raspi4_home;
       };
     };

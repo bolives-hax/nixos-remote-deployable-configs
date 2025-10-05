@@ -48,8 +48,10 @@
                   (options.networking.interfaces.type.getSubOptions { }).ipv4.addresses.type.nestedTypes.elemType;
             };
             # TODO V make this optional
-            defaultGatewayAddress = (options.networking.defaultGateway.type.getSubOptions { }).address;
-         };
+           # defaultGatewayAddress = mkOption {
+           #   type = (options.networking.defaultGateway.type.getSubOptions { }).address.type;
+           # };
+         };#
       };
     };
 
