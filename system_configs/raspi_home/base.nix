@@ -1,7 +1,7 @@
 
 let
   genericRaspiHomeConfig =[
-    #./network_lan.nix
+    ./network_lan.nix
   ];
 
 in {

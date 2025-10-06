@@ -1,15 +1,19 @@
-({config,...}: with config.oliveHardwareConfigs.network.raspberryPi4Lan; {
-  # ip<client-IP-number>:[<server-id>]:<gateway-IP-number>:<netmask>:<client-hostname>:<interface>:{dhcp|dhcp6|auto6|on|any|none|off}
-  #boot.kernelParams = [ "ip=192.168.2.144::192.168.2.1:255.255.255.0:rpi-initrd:eth0:off" ];
-  boot.kernelParams = [ "ip=dhcp" ];
-  # TODO use module config
-  networking.interfaces.end0 = {
-    ipv4.addresses = [
-      {
-        address = "192.168.2.144";
-        prefixLength = 24;
-      }
+({config,lib,...}: 
+with config.oliveHardwareConfigs.network.raspberryPi4Lan;
+{
+  # so mdns works TODO maybe put in own modules/services dir
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    nssmdns6 = true;
+    allowInterfaces = [
+      builtinEthernetInterface
     ];
-    #lanV4Addresses;
   };
+  networking.interfaces.${builtinEthernetInterface}.ipv4.addresses = lanV4Addresses;
+  networking.defaultGateway = lib.optionalAttrs (defaultGatewayAddress != null) {
+    address = defaultGatewayAddress;
+  };
+  networking.nameservers = lib.optional (defaultGatewayAddress != null)
+    defaultGatewayAddress;
 })

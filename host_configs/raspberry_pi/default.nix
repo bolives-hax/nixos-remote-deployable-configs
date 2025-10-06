@@ -28,6 +28,11 @@ let
           ];
         in
         [
+          ({lib,...}: {
+            # using _'s leads to unexpected problems
+          networking.hostName = lib.replaceStrings ["_"] ["-"]
+              name;
+          })
           nixosRaspberryPi.nixosModules.raspberry-pi-4.base
           disko.nixosModules.disko
           sops.nixosModules.sops
@@ -51,7 +56,7 @@ let
       {
         # TODO actually do something with this information also
         oliveHardwareConfigs.network.raspberryPi4Lan = {
-          #defaultGatewayAddress = gw;
+          defaultGatewayAddress = gw;
           lanV4Addresses = [
             {
               inherit address;
@@ -66,10 +71,10 @@ let
         };
       }
       ./raspi4_home.nix
+
+      # TODO remove this
       { users.users.root.password = "root"; }
       { users.users.flandre.password = "root"; }
-      { boot.kernelParams = [ "ip=dhcp" ]; }
-
 
     ] (import ./../../system_configs/raspi_home/base.nix).raspi4DefaultConfig;
 
@@ -78,7 +83,7 @@ in
 {
 
   raspi4_home = raspi4_home {
-    address = "192.168.144";
+    address = "192.168.2.144";
     gw = "192.168.2.1";
   } "raspi4_home" "raspi4_home_ed25519_hostkey";
 

@@ -41,16 +41,26 @@
               type = types.listOf types.string;
             };
          };
-         raspberryPi4Lan = {
-            lanV4Addresses = lib.mkOption {
+         raspberryPi4Lan = mkOption {
+           type =  (types.submodule {
+             options.builtinEthernetInterface = mkOption {
+               type = lib.types.str;
+               description = ''Name of the builtin ethernet interface (this should NEVER change on rpi4) \
+               unless you disabled predictive interface names then ig this usually is eth0'';
+             };
+             config.builtinEthernetInterface = lib.mkDefault "end0";
+            options.lanV4Addresses = lib.mkOption {
               type =
                 lib.types.nonEmptyListOf
                   (options.networking.interfaces.type.getSubOptions { }).ipv4.addresses.type.nestedTypes.elemType;
             };
+            options.defaultGatewayAddress = mkOption {
+              type = types.nullOr
+               (options.networking.defaultGateway.type.getSubOptions { }).address.type;
+              default = null;
+            };
             # TODO V make this optional
-           # defaultGatewayAddress = mkOption {
-           #   type = (options.networking.defaultGateway.type.getSubOptions { }).address.type;
-           # };
+           });
          };#
       };
     };
