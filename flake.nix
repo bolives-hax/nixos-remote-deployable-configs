@@ -10,6 +10,14 @@
     # above is master
     #url = "github:nvmd/nixos-raspberrypi/develop";
   };
+  # TODO make this share nixpkgs with raspi one or main one depending on
+  # which one we use (raspi overlay doesn't work against the newest unstable)
+  inputs.orgmodeNvimDaemon = {
+    #url = "path:/home/flandre/orgmode-tests-impure";
+    url = "github:bolives-hax/nix-nvim-orgmode-daemon/crude-experiments";
+    
+    #inputs.nixpkgs.follows = "raspberryPi.inputs.nixpkgs;
+  };
 
   outputs =
     {
@@ -19,6 +27,7 @@
       sops,
       nixosImages,
       nixosRaspberryPi,
+      orgmodeNvimDaemon,
     }@inputAttrs:
     {
       nixosConfigurations = let

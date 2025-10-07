@@ -2,13 +2,22 @@
 # without having to repeat yourself.
 # Also see https://github.com/Mic92/dotfiles/blob/d6114726d859df36ccaa32891c4963ae5717ef7f/nixos/.sops.yaml
 # for a more complex example.
+
+
+# TODO make the buildservers use secrets/srv1 path regex like rpi
+# so we don't share all secrets with all parties
 keys:
   - &admin_flan age13mr5paguyuh77nt5wdtd50v403edd833r540nssepfd8lnknc3cq7407px
   - &srv_01 age147lwkgnp4nduc4v8yw0nts2krj98wdua6a27r9zm4443zxteaa2qapgv7e
+  - &raspi4_home age1fda43aeqnryzcm90u7qxpk408esj7q39cu0dy95nakr03sgls4tq5kfvw4
 creation_rules:
-  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+  - path_regex: secrets/buildservers/[^/]+\.(yaml|json|env|ini)$
     key_groups:
     - age:
       - *admin_flan
       - *srv_01
-
+  - path_regex: secrets/raspi4_home.yaml$
+    key_groups:
+    - age:
+      - *admin_flan
+      - *raspi4_home

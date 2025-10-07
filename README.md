@@ -87,7 +87,7 @@ With the host key destined for the remote host now actually being there as well,
 
 of most relevance is `sops.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];` . Toggeling off `generateKey` however serves no real purpose excpet making it clear that its not being used.
 
-While during deployment nixos-anywhere-\>sops would print out the age public key generated from the `ssh_host_ed25519_key` proceeding with the public key already being known makes things easier. To obtain it running `nix-shell -p ssh-to-age --run 'cat /path/to/ssh_host_ed25519_key.pub | ssh-to-age` gives the desired result (note its using the `.pub` this time which came from `ssh-keygen -t ed25519` but you could ofc re-derive it). Now we can create `.sops.yaml` the in root of our flake directory. The contents of mine look like this:
+While during deployment nixos-anywhere-\>sops would print out the age public key generated from the `ssh_host_ed25519_key` proceeding with the public key already being known makes things easier. To obtain it running `nix-shell -p ssh-to-age --run 'cat /path/to/ssh_host_ed25519_key.pub | ssh-to-age` gives the desired result (note its using the `.pub` this time which came from `ssh-keygen -t ed25519` but you could ofc re-derive it `nix-shell -p ssh-to-age --run 'ssh-keygen  -f /path/to/privkey  -y | ssh-to-age'`). Now we can create `.sops.yaml` the in root of our flake directory. The contents of mine look like this:
 
 ```yaml
 # This example uses YAML anchors which allows reuse of multiple keys 

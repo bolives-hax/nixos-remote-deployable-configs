@@ -4,6 +4,7 @@
   disko,
   sops,
   nixosRaspberryPi,
+  orgmodeNvimDaemon,
   ...
 }:
 let
@@ -75,6 +76,23 @@ let
       # TODO remove this
       { users.users.root.password = "root"; }
       { users.users.flandre.password = "root"; }
+
+
+      # TODO V outsource these things 
+      orgmodeNvimDaemon.nixosModules.default
+
+      # TODO V find out to which capacity we actually need
+      #       overrides
+      {
+        nixpkgs.overlays = [
+      (super: self: {
+        piper-tts = self.piper-tts.override {
+          withTrain = false;
+          withHTTP = true;
+        };
+      })
+        ];
+      }
 
     ] (import ./../../system_configs/raspi_home/base.nix).raspi4DefaultConfig;
 
